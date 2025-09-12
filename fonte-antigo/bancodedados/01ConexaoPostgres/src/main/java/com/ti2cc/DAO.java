@@ -45,64 +45,64 @@ public class DAO {
 		return status;
 	}
 	
-	public boolean inserirUsuario(Usuario usuario) {
+	public boolean inserirAluno(Aluno aluno) {
 		boolean status = false;
 		try {  
 			Statement st = conexao.createStatement();
-			st.executeUpdate("INSERT INTO usuario (codigo, login, senha, sexo) "
-					       + "VALUES ("+usuario.getCodigo()+ ", '" + usuario.getLogin() + "', '"  
-					       + usuario.getSenha() + "', '" + usuario.getSexo() + "');");
+			st.executeUpdate("INSERT INTO aluno (codigo, login, senha, sexo) "
+					       + "VALUES ("+aluno.getCodigo()+ ", '" + aluno.getLogin() + "', '"  
+					       + aluno.getSenha() + "', '" + aluno.getSexo() + "');");
 			st.close();
 			status = true;
-		} catch (SQLException u) {  
-			throw new RuntimeException(u);
+		} catch (SQLException e) {  
+			throw new RuntimeException(e);
 		}
 		return status;
 	}
 	
-	public boolean atualizarUsuario(Usuario usuario) {
+	public boolean atualizarAluno(Aluno aluno) {
 		boolean status = false;
 		try {  
 			Statement st = conexao.createStatement();
-			String sql = "UPDATE usuario SET login = '" + usuario.getLogin() + "', senha = '"  
-				       + usuario.getSenha() + "', sexo = '" + usuario.getSexo() + "'"
-					   + " WHERE codigo = " + usuario.getCodigo();
+			String sql = "UPDATE aluno SET login = '" + aluno.getLogin() + "', senha = '"  
+				       + aluno.getSenha() + "', sexo = '" + aluno.getSexo() + "'"
+					   + " WHERE codigo = " + aluno.getCodigo();
 			st.executeUpdate(sql);
 			st.close();
 			status = true;
-		} catch (SQLException u) {  
-			throw new RuntimeException(u);
+		} catch (SQLException e) {  
+			throw new RuntimeException(e);
 		}
 		return status;
 	}
 	
-	public boolean excluirUsuario(int codigo) {
+	public boolean excluirAluno(int codigo) {
 		boolean status = false;
 		try {  
 			Statement st = conexao.createStatement();
-			st.executeUpdate("DELETE FROM usuario WHERE codigo = " + codigo);
+			st.executeUpdate("DELETE FROM aluno WHERE codigo = " + codigo);
 			st.close();
 			status = true;
-		} catch (SQLException u) {  
-			throw new RuntimeException(u);
+		} catch (SQLException e) {  
+			throw new RuntimeException(e);
 		}
 		return status;
 	}
 	
 	
-	public Usuario[] getUsuarios() {
-		Usuario[] usuarios = null;
+	public Aluno[] getAlunos() {
+		Aluno[] alunos = null;
 		
 		try {
 			Statement st = conexao.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY);
-			ResultSet rs = st.executeQuery("SELECT * FROM usuario");		
+			ResultSet rs = st.executeQuery("SELECT * FROM aluno");		
 	         if(rs.next()){
 	             rs.last();
-	             usuarios = new Usuario[rs.getRow()];
+	             alunos = new Aluno[rs.getRow()];
 	             rs.beforeFirst();
 
 	             for(int i = 0; rs.next(); i++) {
-	                usuarios[i] = new Usuario(rs.getInt("codigo"), rs.getString("login"), 
+	                alunos[i] = new Aluno(rs.getInt("codigo"), rs.getString("login"), 
 	                		                  rs.getString("senha"), rs.getString("sexo").charAt(0));
 	             }
 	          }
@@ -110,23 +110,23 @@ public class DAO {
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 		}
-		return usuarios;
+		return alunos;
 	}
 
 	
-	public Usuario[] getUsuariosMasculinos() {
-		Usuario[] usuarios = null;
+	public Aluno[] getAlunosMasculinos() {
+		Aluno[] alunos = null;
 		
 		try {
 			Statement st = conexao.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY);
-			ResultSet rs = st.executeQuery("SELECT * FROM usuario WHERE usuario.sexo LIKE 'M'");		
+			ResultSet rs = st.executeQuery("SELECT * FROM aluno WHERE aluno.sexo LIKE 'M'");		
 	         if(rs.next()){
 	             rs.last();
-	             usuarios = new Usuario[rs.getRow()];
+	             alunos = new Aluno[rs.getRow()];
 	             rs.beforeFirst();
 
 	             for(int i = 0; rs.next(); i++) {
-		                usuarios[i] = new Usuario(rs.getInt("codigo"), rs.getString("login"), 
+		                alunos[i] = new Aluno(rs.getInt("codigo"), rs.getString("login"), 
                          		                  rs.getString("senha"), rs.getString("sexo").charAt(0));
 	             }
 	          }
@@ -134,6 +134,6 @@ public class DAO {
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 		}
-		return usuarios;
+		return alunos;
 	}
 }

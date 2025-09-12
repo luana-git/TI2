@@ -1,19 +1,19 @@
 package com.ti2cc;
 
-public class Usuario {
+public class Aluno {
 	private int codigo;
 	private String login;
 	private String senha;
 	private char sexo;
 	
-	public Usuario() {
+	public Aluno() {
 		this.codigo = -1;
 		this.login = "";
 		this.senha = "";
 		this.sexo = '*';
 	}
 	
-	public Usuario(int codigo, String login, String senha, char sexo) {
+	public Aluno(int codigo, String login, String senha, char sexo) {
 		this.codigo = codigo;
 		this.login = login;
 		this.senha = senha;
@@ -54,6 +54,6 @@ public class Usuario {
 
 	@Override
 	public String toString() {
-		return "Usuario [codigo=" + codigo + ", login=" + login + ", senha=" + senha + ", sexo=" + sexo + "]";
+		return "Aluno [codigo=" + codigo + ", login=" + login + ", senha=" + senha + ", sexo=" + sexo + "]";
 	}	
 }

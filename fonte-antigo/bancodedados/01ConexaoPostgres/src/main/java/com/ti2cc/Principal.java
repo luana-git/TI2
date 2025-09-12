@@ -10,37 +10,37 @@ public class Principal {
 
 		
 		//Inserir um elemento na tabela
-		Usuario usuario = new Usuario(11, "pablo", "pablo",'M');
-		if(dao.inserirUsuario(usuario) == true) {
-			System.out.println("Inserção com sucesso -> " + usuario.toString());
+		Aluno aluno = new Aluno(11, "pablo", "pablo",'M');
+		if(dao.inserirAluno(aluno) == true) {
+			System.out.println("Inserção com sucesso -> " + aluno.toString());
 		}
 		
-		//Mostrar usuários do sexo masculino		
-		System.out.println("==== Mostrar usuários do sexo masculino === ");
-		Usuario[] usuarios = dao.getUsuariosMasculinos();
-		for(int i = 0; i < usuarios.length; i++) {
-			System.out.println(usuarios[i].toString());
+		//Mostrar alunos do sexo masculino		
+		System.out.println("==== Mostrar alunos do sexo masculino === ");
+		Aluno[] alunos = dao.getAlunosMasculinos();
+		for(int i = 0; i < alunos.length; i++) {
+			System.out.println(alunos[i].toString());
 		}
 
-		//Atualizar usuário
-		usuario.setSenha("nova senha");
-		dao.atualizarUsuario(usuario);
+		//Atualizar aluno
+		aluno.setSenha("nova senha");
+		dao.atualizarAluno(aluno);
 
-		//Mostrar usuários do sexo masculino
-		System.out.println("==== Mostrar usuários === ");
-		usuarios = dao.getUsuarios();
-		for(int i = 0; i < usuarios.length; i++) {
-			System.out.println(usuarios[i].toString());
+		//Mostrar alunos
+		System.out.println("==== Mostrar alunos === ");
+		alunos = dao.getAlunos();
+		for(int i = 0; i < alunos.length; i++) {
+			System.out.println(alunos[i].toString());
 		}
 		
-		//Excluir usuário
-		dao.excluirUsuario(usuario.getCodigo());
+		//Excluir aluno
+		dao.excluirAluno(aluno.getCodigo());
 		
-		//Mostrar usuários
-		usuarios = dao.getUsuarios();
-		System.out.println("==== Mostrar usuários === ");		
-		for(int i = 0; i < usuarios.length; i++) {
-			System.out.println(usuarios[i].toString());
+		//Mostrar alunos
+		alunos = dao.getAlunos();
+		System.out.println("==== Mostrar alunos === ");		
+		for(int i = 0; i < alunos.length; i++) {
+			System.out.println(alunos[i].toString());
 		}
 		
 		dao.close();
